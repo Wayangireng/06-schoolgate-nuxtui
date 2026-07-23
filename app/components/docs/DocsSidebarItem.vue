@@ -58,7 +58,7 @@ const handleHeaderClick = () => {
         @click="handleHeaderClick"
       >
         <!-- Icon & Judul Folder -->
-        <span class="flex items-center gap-2 truncate uppercase">
+        <span class="flex items-center gap-2 truncate capitalize">
           <UIcon v-if="itemIcon" :name="itemIcon" class="w-4 h-4 shrink-0 text-primary-500" />
           <span class="truncate">{{ displayTitle }}</span>
         </span>

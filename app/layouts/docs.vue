@@ -4,7 +4,7 @@
 const leftWidth = ref(340)
 const rightWidth = ref(320)
 
-// Batas minimum & maksimum dragging agar layout tidak rusak
+// Batas minimum & maksimum dragging
 const MIN_LEFT = 180
 const MAX_LEFT = 460
 
@@ -20,12 +20,11 @@ const startResizeLeft = (e: MouseEvent) => {
   isResizingLeft.value = true
   document.addEventListener('mousemove', handleResizeLeft)
   document.addEventListener('mouseup', stopResize)
-  document.body.style.userSelect = 'none' // Cegah seleksi teks saat nge-drag
+  document.body.style.userSelect = 'none'
 }
 
 const handleResizeLeft = (e: MouseEvent) => {
   if (!isResizingLeft.value) return
-  // Hitung posisi mouse dari kiri layar
   const newWidth = e.clientX
   if (newWidth >= MIN_LEFT && newWidth <= MAX_LEFT) {
     leftWidth.value = newWidth
@@ -42,7 +41,6 @@ const startResizeRight = (e: MouseEvent) => {
 
 const handleResizeRight = (e: MouseEvent) => {
   if (!isResizingRight.value) return
-  // Hitung posisi mouse dari kanan layar
   const newWidth = window.innerWidth - e.clientX
   if (newWidth >= MIN_RIGHT && newWidth <= MAX_RIGHT) {
     rightWidth.value = newWidth
@@ -59,7 +57,6 @@ const stopResize = () => {
   document.body.style.userSelect = ''
 }
 
-// Bersihkan listener saat komponen unmount
 onUnmounted(() => {
   if (import.meta.client) {
     stopResize()
@@ -71,22 +68,23 @@ onUnmounted(() => {
   <div class="min-h-screen flex flex-col">
     <DocsHeader />
 
-    <div class="flex-1 w-full max-w-[1920px] mx-auto px-2 md:px-6 py-6"><!--px-4 sm:px-6 lg:px-8 py-6  bg-elevated/70 dark:bg-neutral-950/80-->
+    <!-- FIX 1: Hapus py-6 ganti dengan pb-6 & tetapkan items-start agar grid tidak saling tarik secara vertical -->
+    <div class="flex-1 w-full max-w-[1920px] mx-auto px-2 md:px-6 pb-6">
       <div 
-        class="layout-grid grid grid-cols-1"
+        class="layout-grid grid grid-cols-1 items-start"
         :style="{
           '--left-width': `${leftWidth}px`,
           '--right-width': `${rightWidth}px`
         }"
       >
-        <!-- Sidebar Kiri -->
-        <aside class="hidden lg:block sticky top-20 h-[calc(100vh-6rem)] overflow-y-auto pr-2"> <!--border-r border-default-->
+        <!-- FIX 2: Sesuaikan top-[65px] (presisi presisi header h-16 + 1px border) & h-[calc(100vh-5rem)] -->
+        <aside class="hidden lg:block sticky top-[65px] h-[calc(100vh-5rem)] overflow-y-auto pr-2 pt-6">
           <DocsSidebar />
         </aside>
 
         <!-- RESIZER BAR KIRI -->
         <div 
-          class="hidden lg:flex resizer resizer-left items-center justify-center cursor-col-resize hover:bg-primary-500/30 active:bg-primary-500/50 transition-colors group"
+          class="hidden lg:flex resizer resizer-left items-center justify-center cursor-col-resize hover:bg-primary-500/30 active:bg-primary-500/50 transition-colors group h-[calc(100vh-5rem)] sticky top-[65px]"
           :class="{ 'bg-primary-500/50': isResizingLeft }"
           @mousedown="startResizeLeft"
         >
@@ -94,13 +92,13 @@ onUnmounted(() => {
         </div>
 
         <!-- Main Content Area -->
-        <main class="min-w-0 px-4 lg:px-6 bg-default">
+        <main class="min-w-0 px-4 lg:px-6 bg-default pt-6">
           <slot />
         </main>
 
         <!-- RESIZER BAR KANAN -->
         <div 
-          class="hidden xl:flex resizer resizer-right items-center justify-center cursor-col-resize hover:bg-primary-500/30 active:bg-primary-500/50 transition-colors group"
+          class="hidden xl:flex resizer resizer-right items-center justify-center cursor-col-resize hover:bg-primary-500/30 active:bg-primary-500/50 transition-colors group h-[calc(100vh-5rem)] sticky top-[65px]"
           :class="{ 'bg-primary-500/50': isResizingRight }"
           @mousedown="startResizeRight"
         >
@@ -108,7 +106,7 @@ onUnmounted(() => {
         </div>
 
         <!-- TOC Kanan -->
-        <aside class="hidden xl:block sticky top-20 h-[calc(100vh-6rem)] overflow-y-auto pl-2"> <!--border-l border-default-->
+        <aside class="hidden xl:block sticky top-[65px] h-[calc(100vh-5rem)] overflow-y-auto pl-2 pt-6">
           <DocsToc />
         </aside>
 
@@ -120,17 +118,14 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-/* Responsive grid template menggunakan CSS Variables */
 @media (min-width: 1024px) {
   .layout-grid {
-    /* Layout 2 Kolom (LG): Sidebar Left | Resizer | Main */
     grid-template-columns: var(--left-width) 8px 1fr;
   }
 }
 
 @media (min-width: 1280px) {
   .layout-grid {
-    /* Layout 3 Kolom (XL): Sidebar Left | Resizer | Main | Resizer | TOC Right */
     grid-template-columns: var(--left-width) 8px 1fr 8px var(--right-width);
   }
 }

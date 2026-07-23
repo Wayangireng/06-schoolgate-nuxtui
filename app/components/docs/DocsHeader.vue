@@ -13,10 +13,15 @@ const currentType = computed<'modul' | 'materi'>(() => {
   return route.path.startsWith('/modul') ? 'modul' : 'materi'
 })
 
+const webName = {
+  namadp: 'Modul', 
+  namablk: 'Materi'
+}
+
 // Item dokumen untuk Popover
 const docItems = [
   {
-    label: 'Materi Pelajaran',
+    label: 'Materi Pembelajaran',
     icon: 'i-lucide-book-open',
     to: '/materi',
     type: 'materi',
@@ -80,7 +85,7 @@ const cleanTitle = (title: string) => {
 
 // Opsi untuk USelect di mobile sidebar
 const collectionOptions = [
-  { label: 'Materi Pelajaran', value: 'materi', icon: 'i-lucide-book' },
+  { label: 'Materi Pembelajaran', value: 'materi', icon: 'i-lucide-book-open' },
   { label: 'Modul Ajar', value: 'modul', icon: 'i-lucide-file-text' }
 ]
 
@@ -117,9 +122,9 @@ const handleMouseLeave = () => {
     <div class="md:hidden flex flex-col">
       <!-- TIER 1 MOBILE -->
       <div class="h-12 px-4 flex items-center justify-between border-b border-neutral-100 dark:border-neutral-900">
-        <NuxtLink to="/" class="flex items-center gap-2 font-bold text-base tracking-tight shrink-0">
+        <NuxtLink to="/" class="flex items-center gap-2 font-semibold text-base shrink-0">
           <UIcon name="i-lucide-book-open" class="w-5 h-5 text-primary-500" />
-          <span>School<span class="text-primary-500">Gate</span></span>
+          <span>{{ webName.namadp }}<span class="text-primary-500">{{ webName.namablk }}</span></span>
         </NuxtLink>
 
         <div class="flex items-center gap-1">
@@ -199,9 +204,9 @@ const handleMouseLeave = () => {
     <!-- ========================================================================= -->
     <div class="hidden md:flex mx-auto max-w-[1920px] px-4 sm:px-6 lg:px-8 h-16 items-center justify-between gap-4">
       <div class="flex items-center gap-6">
-        <NuxtLink to="/" class="flex items-center gap-2.5 font-bold text-lg tracking-tight shrink-0">
+        <NuxtLink to="/" class="flex items-center gap-2.5 font-semibold text-lg tracking-tight shrink-0">
           <UIcon name="i-lucide-book-open" class="w-6 h-6 text-primary-500" />
-          <span>School<span class="text-primary-500">Gate</span></span>
+          <span>{{ webName.namadp }}<span class="text-primary-500">{{ webName.namablk }}</span></span>
         </NuxtLink>
       </div>
 

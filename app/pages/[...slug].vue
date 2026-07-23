@@ -69,30 +69,22 @@ const findFirstLeafPath = (navItems: any[], targetPrefix: string): string => {
 }
 
 // 2. Breadcrumbs Helper Dinamis dengan Target Link Pintar
+// 2. Breadcrumbs Helper Sederhana (Hanya mengambil label & penanda halaman terakhir)
 const breadcrumbItems = computed(() => {
   if (!page.value?.path) return []
   
   const segments = page.value.path.split('/').filter(Boolean)
-  const subSegments = segments.slice(1) // abaikan 'modul' / 'materi'
-  let accumulatedPath = collectionRoot.value
+  const subSegments = segments.slice(1) // Abaikan 'modul' / 'materi'
 
   return subSegments.map((segment, index) => {
-    accumulatedPath += `/${segment}`
     const isLast = index === subSegments.length - 1
 
     const formattedLabel = segment
-      .replace(/^\d+\./, '') // Bersihkan prefix angka
+      .replace(/^\d+\./, '') // Bersihkan prefix angka (misal: 4.kelas-10 -> kelas-10)
       .replace(/-/g, ' ')   // Ubah dash jadi spasi
-
-    // CARA KERJA CLICKABLE SAFE:
-    // Jika ini folder parent, cari path materi terdepan di dalamnya
-    const safeTargetTo = isLast 
-      ? accumulatedPath 
-      : findFirstLeafPath(navigation.value || [], accumulatedPath)
 
     return {
       label: formattedLabel,
-      to: safeTargetTo,
       isLast
     }
   })
@@ -101,9 +93,10 @@ const breadcrumbItems = computed(() => {
 
 <template>
   <div v-if="page" class="space-y-6">
-    <!-- Breadcrumb Dinamis (100% Clickable!) -->
+    <!-- Breadcrumb Dinamis -->
     <nav aria-label="Breadcrumb" class="text-sm text-neutral-500 dark:text-neutral-400 flex items-center gap-2 flex-wrap select-none">
-      <!-- Root koleksi aktif -->
+      
+      <!-- 1. ROOT KOLEKSI (TETAP CLICKABLE) -->
       <NuxtLink 
         :to="collectionRoot" 
         class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors capitalize font-medium"
@@ -111,11 +104,11 @@ const breadcrumbItems = computed(() => {
         {{ currentCollection }}
       </NuxtLink>
 
-      <!-- Anak/Sub-halaman -->
+      <!-- 2. SUB-FOLDER & HALAMAN -->
       <template v-for="item in breadcrumbItems" :key="item.label">
         <UIcon name="i-lucide-chevron-right" class="w-3.5 h-3.5 text-neutral-400 shrink-0" />
 
-        <!-- Teks Halaman Saat Ini (Aktif) -->
+        <!-- Halaman Aktif (Tekas Tebal) -->
         <span 
           v-if="item.isLast" 
           class="capitalize font-semibold text-neutral-900 dark:text-neutral-100"
@@ -123,14 +116,13 @@ const breadcrumbItems = computed(() => {
           {{ page.title || item.label }}
         </span>
 
-        <!-- Parent Segmen (Tetap Clickable & Aman dari 404!) -->
-        <NuxtLink 
+        <!-- Parent Folder (TEKS BIASA / NON-CLICKABLE) -->
+        <span 
           v-else 
-          :to="item.to" 
-          class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors capitalize"
+          class="capitalize text-neutral-500 dark:text-neutral-400 cursor-default"
         >
           {{ item.label }}
-        </NuxtLink>
+        </span>
       </template>
     </nav>
 
