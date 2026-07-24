@@ -1,17 +1,10 @@
 <!-- app/pages/[...slug].vue -->
 <script setup lang="ts">
-const route = useRoute()
-
-// 1. PENCEGAHAN RUTE STUDIO:
-// Jika user mengakses rute Studio, stop eksekusi file ini agar tidak mengembalikan 404
-if (route.path.startsWith('/_studio') || route.path.startsWith('/__nuxt_studio')) {
-  // Biarkan Nitro/Nuxt Studio menangani rute ini
-  await reloadNuxtApp({ ttl: 1000 })
-}
-
 definePageMeta({
   layout: 'docs'
 })
+
+const route = useRoute()
 
 // Tentukan koleksi berdasarkan URL
 const isModulRoute = computed(() => route.path.startsWith('/modul'))
@@ -50,12 +43,33 @@ watchEffect(() => {
   tocState.value = page.value?.body?.toc?.links || []
 })
 
-// Root Collection Path Dinamis (/modul atau /materi)
+// 1. Root Collection Path Dinamis (/modul atau /materi)
 const collectionRoot = computed(() => {
   return isModulRoute.value ? '/modul' : '/materi'
 })
 
-// Breadcrumbs Helper
+// Helper: Cari link halaman pertama dari sebuah folder path agar tidak 404
+const findFirstLeafPath = (navItems: any[], targetPrefix: string): string => {
+  if (!navItems || navItems.length === 0) return targetPrefix
+
+  for (const item of navItems) {
+    if (item.path === targetPrefix || item.path?.startsWith(targetPrefix + '/')) {
+      // Jika punya anak, telusuri terus sampai ketemu file paling bawah
+      if (item.children && item.children.length > 0) {
+        return findFirstLeafPath(item.children, targetPrefix)
+      }
+      return item.path
+    }
+    if (item.children) {
+      const found = findFirstLeafPath(item.children, targetPrefix)
+      if (found !== targetPrefix) return found
+    }
+  }
+  return targetPrefix
+}
+
+// 2. Breadcrumbs Helper Dinamis dengan Target Link Pintar
+// 2. Breadcrumbs Helper Sederhana (Hanya mengambil label & penanda halaman terakhir)
 const breadcrumbItems = computed(() => {
   if (!page.value?.path) return []
   
@@ -66,7 +80,7 @@ const breadcrumbItems = computed(() => {
     const isLast = index === subSegments.length - 1
 
     const formattedLabel = segment
-      .replace(/^\d+\./, '') // Bersihkan prefix angka
+      .replace(/^\d+\./, '') // Bersihkan prefix angka (misal: 4.kelas-10 -> kelas-10)
       .replace(/-/g, ' ')   // Ubah dash jadi spasi
 
     return {
@@ -81,6 +95,8 @@ const breadcrumbItems = computed(() => {
   <div v-if="page" class="space-y-6">
     <!-- Breadcrumb Dinamis -->
     <nav aria-label="Breadcrumb" class="text-xs text-muted flex items-center gap-1 flex-wrap select-none">
+      
+      <!-- 1. ROOT KOLEKSI (TETAP CLICKABLE) -->
       <NuxtLink 
         :to="collectionRoot" 
         class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors capitalize font-medium"
@@ -88,9 +104,11 @@ const breadcrumbItems = computed(() => {
         {{ currentCollection }}
       </NuxtLink>
 
+      <!-- 2. SUB-FOLDER & HALAMAN -->
       <template v-for="item in breadcrumbItems" :key="item.label">
         <UIcon name="i-lucide-chevron-right" class="w-3.5 h-3.5 text-neutral-400 shrink-0" />
 
+        <!-- Halaman Aktif (Tekas Tebal) -->
         <span 
           v-if="item.isLast" 
           class="capitalize font-semibold text-neutral-900 dark:text-neutral-100"
@@ -98,6 +116,7 @@ const breadcrumbItems = computed(() => {
           {{ page.title || item.label }}
         </span>
 
+        <!-- Parent Folder (TEKS BIASA / NON-CLICKABLE) -->
         <span 
           v-else 
           class="capitalize text-neutral-500 dark:text-neutral-400 cursor-default"
