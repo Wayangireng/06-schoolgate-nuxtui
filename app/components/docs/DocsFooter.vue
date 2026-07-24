@@ -43,14 +43,6 @@
             <UIcon name="i-simple-icons-nuxtdotjs" class="w-3.5 h-3.5" />
             Nuxt Content
           </a>
-          <a 
-            href="https://vercel.com/" 
-            target="_blank" 
-            class="hover:text-primary-500 transition-colors font-medium inline-flex items-center gap-1"
-          >
-            <UIcon name="i-simple-icons-vercel" class="w-3.5 h-3.5" />
-            Vercel
-          </a>
         </div>
 
         <!-- Pemisah titik di tablet/desktop -->
@@ -74,6 +66,22 @@
           >
             <UIcon name="i-simple-icons-openai" class="w-3.5 h-3.5" />
             ChatGPT
+          </a>
+        </div>
+
+        <!-- Pemisah titik di tablet/desktop -->
+        <span class="hidden sm:inline-block text-neutral-300 dark:text-neutral-700">•</span>
+
+        <!-- Kelola Konten -->
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <span class="text-neutral-400 dark:text-neutral-500">Deploy:</span>
+          <a 
+            href="https://vercel.com/" 
+            target="_blank" 
+            class="hover:text-primary-500 transition-colors font-medium inline-flex items-center gap-1"
+          >
+            <UIcon name="i-simple-icons-vercel" class="w-3.5 h-3.5" />
+            Vercel
           </a>
         </div>
 

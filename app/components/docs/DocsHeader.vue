@@ -122,17 +122,17 @@ const handleMouseLeave = () => {
     <div class="md:hidden flex flex-col">
       <!-- TIER 1 MOBILE -->
       <div class="h-12 px-4 flex items-center justify-between border-b border-neutral-100 dark:border-neutral-900">
-        <NuxtLink to="/" class="flex items-center gap-2 font-semibold text-base shrink-0">
+        <NuxtLink to="/" class="flex items-center gap-2 font-semibold text-lg shrink-0">
           <UIcon name="i-lucide-book-open" class="w-5 h-5 text-primary-500" />
           <span>{{ webName.namadp }}<span class="text-primary-500">{{ webName.namablk }}</span></span>
         </NuxtLink>
 
-        <div class="flex items-center gap-1">
+        <div class="flex items-center gap-4">
           <UButton
             icon="i-lucide-search"
             color="neutral"
             variant="ghost"
-            size="sm"
+            size="md"
             aria-label="Cari Dokumen"
             @click="isSearchOpen = true"
           />
@@ -140,7 +140,7 @@ const handleMouseLeave = () => {
             :icon="colorMode.value === 'dark' ? 'i-lucide-moon' : 'i-lucide-sun'"
             color="neutral"
             variant="ghost"
-            size="sm"
+            size="md"
             aria-label="Toggle Mode Gelap/Terang"
             @click="toggleDark"
           />
@@ -157,7 +157,7 @@ const handleMouseLeave = () => {
             trailing-icon="i-lucide-chevron-down"
             color="neutral"
             variant="ghost"
-            size="sm"
+            size="md"
           />
 
           <template #content="{ close }">
@@ -184,14 +184,14 @@ const handleMouseLeave = () => {
           </template>
         </UPopover>
 
-        <div class="flex items-center gap-1">
+        <div class="flex items-center gap-2">
           <DocsTocDrawer />
-          <div class="h-4 w-px bg-neutral-200 dark:bg-neutral-800 mx-1" />
+          <div class="h-4 w-px bg-accented mx-1" />
           <UButton
             icon="i-lucide-menu"
             color="neutral"
             variant="ghost"
-            size="sm"
+            size="md"
             aria-label="Open Navigation Sidebar"
             @click="isMobileOpen = true"
           />
@@ -267,7 +267,7 @@ const handleMouseLeave = () => {
           icon="i-lucide-search"
           color="neutral"
           variant="subtle"
-          size="sm"
+          size="md"
           class="flex items-center gap-4 text-neutral-500 hover:text-neutral-900 dark:hover:text-white"
           @click="isSearchOpen = true"
         >
@@ -278,7 +278,7 @@ const handleMouseLeave = () => {
           :icon="colorMode.value === 'dark' ? 'i-lucide-moon' : 'i-lucide-sun'"
           color="neutral"
           variant="ghost"
-          size="sm"
+          size="md"
           @click="toggleDark"
         />
 

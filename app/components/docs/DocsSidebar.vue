@@ -62,11 +62,11 @@ const toggleGroup = (path: string) => {
 </script>
 
 <template>
-  <nav class="space-y-4 text-sm pr-2 select-none">
+  <nav class="space-y-4 text-base pr-2 select-none">
     
     <!-- DROPDOWN SELEKSI KOLEKSI -->
     <div class="px-1 space-y-1.5 hidden lg:block">
-      <label class="block text-[11px] font-semibold tracking-wider uppercase text-neutral-400 dark:text-neutral-500 px-1">
+      <label class="block text-sm font-semibold tracking-wider uppercase text-dimmed px-1">
         Kategori Dokumen
       </label>
       <USelect

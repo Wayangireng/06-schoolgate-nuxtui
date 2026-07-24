@@ -94,7 +94,7 @@ const breadcrumbItems = computed(() => {
 <template>
   <div v-if="page" class="space-y-6">
     <!-- Breadcrumb Dinamis -->
-    <nav aria-label="Breadcrumb" class="text-sm text-neutral-500 dark:text-neutral-400 flex items-center gap-2 flex-wrap select-none">
+    <nav aria-label="Breadcrumb" class="text-xs text-muted flex items-center gap-1 flex-wrap select-none">
       
       <!-- 1. ROOT KOLEKSI (TETAP CLICKABLE) -->
       <NuxtLink 
@@ -131,7 +131,7 @@ const breadcrumbItems = computed(() => {
       <h1 class="text-2xl sm:text-4xl font-bold mb-2">
         {{ page.title }}
       </h1>
-      <p v-if="page.description" class="text-neutral-500 dark:text-neutral-400 text-lg">
+      <p v-if="page.description" class="text-neutral-500 dark:text-neutral-400 text-base">
         {{ page.description }}
       </p>
     </div>

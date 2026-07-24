@@ -43,18 +43,19 @@ export default defineNuxtConfig({
   },
 
   studio: {
-    // 1. Ubah URL admin dari /_studio menjadi /admin agar familiar untuk guru
-    route: '/admin',
-
-    // 2. Set Bahasa UI Studio ke Bahasa Indonesia
-    i18n: {
-      defaultLocale: 'id'
+    repository: {
+      provider: 'github',
+      owner: 'Wayangireng',
+      repo: '06-schoolgate-nuxtui',
+      branch: 'main' // Optional, defaults to 'main'
     },
-
-    // 3. Konfigurasi Git (Otomatis mendeteksi saat di-deploy ke Vercel)
-    git: {
+    // route: '/admin', // Ubah URL admin dari /_studio menjadi /admin agar familiar untuk guru
+    i18n: {
+      defaultLocale: 'id' // Set Bahasa UI Studio ke Bahasa Indonesia
+    },
+    git: {  // Konfigurasi Git (Otomatis mendeteksi saat di-deploy ke Vercel)
       commit: {
-        messagePrefix: 'content(materi): ' // Pesan commit otomatis
+        messagePrefix: 'content: ' // Pesan commit otomatis
       }
     }
   },

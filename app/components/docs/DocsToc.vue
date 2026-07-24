@@ -83,9 +83,9 @@ const getDepthClass = (depth: number) => {
 </script>
 
 <template>
-  <nav v-if="links && links.length > 0" aria-label="Table of contents" class="space-y-3 text-sm select-none">
+  <nav v-if="links && links.length > 0" aria-label="Table of contents" class="space-y-3 text-base select-none">
     <div class="flex items-center gap-2 font-semibold text-dimmed">
-      <UIcon name="i-lucide-align-left" class="w-4 h-4 text-primary-500" />
+      <UIcon name="i-lucide-align-left" class="w-5 h-5 text-primary-500" />
       <span>Dalam Halaman Ini</span>
     </div>
 

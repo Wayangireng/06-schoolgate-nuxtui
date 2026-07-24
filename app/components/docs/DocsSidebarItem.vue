@@ -49,7 +49,7 @@ const handleHeaderClick = () => {
 </script>
 
 <template>
-  <div class="space-y-0 text-sm">
+  <div class="space-y-0 text-base">
     <!-- JIKA MEMILIKI SUB-MATERI / FOLDER (Accordion Dropdown) -->
     <div v-if="hasChildren">
       <button

@@ -47,8 +47,8 @@ watch(() => route.path, () => {
 
 const getDepthClass = (depth: number) => {
   return depth === 3 
-    ? 'pl-6 text-xs text-neutral-500 dark:text-neutral-400' 
-    : 'pl-3 font-medium text-neutral-700 dark:text-neutral-200'
+    ? 'pl-6 text-muted' 
+    : 'pl-3 text-default'
 }
 </script>
 
@@ -59,7 +59,7 @@ const getDepthClass = (depth: number) => {
       icon="i-lucide-align-left"
       color="neutral"
       variant="ghost"
-      size="sm"
+      size="md"
       aria-label="Daftar Isi Halaman"
       @click="isOpen = true"
     />
@@ -68,7 +68,7 @@ const getDepthClass = (depth: number) => {
     <USlideover v-model:open="isOpen" side="right" title="Dalam Halaman Ini">
       <template #body>
         <div class="p-4">
-          <nav aria-label="Table of contents mobile" class="space-y-3 text-sm select-none">
+          <nav aria-label="Table of contents mobile" class="space-y-3 select-none">
             <ul class="space-y-1 border-l border-neutral-200 dark:border-neutral-800">
               <li v-for="link in links" :key="link.id" class="relative">
                 <a
