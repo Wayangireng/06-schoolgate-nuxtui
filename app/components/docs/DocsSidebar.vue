@@ -76,6 +76,7 @@ const toggleGroup = (path: string) => {
         color="neutral"
         variant="outline"
         class="w-full"
+        size="lg"
       />
     </div>
 

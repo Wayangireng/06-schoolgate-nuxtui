@@ -42,6 +42,10 @@ export default defineNuxtConfig({
     }
   },
 
+  routeRules: {
+    '/_studio/**': { ssr: false },
+    '/__nuxt_studio/**': { ssr: false }
+  },
   studio: {
     repository: {
       provider: 'github',

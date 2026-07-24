@@ -157,11 +157,11 @@ const handleMouseLeave = () => {
             trailing-icon="i-lucide-chevron-down"
             color="neutral"
             variant="ghost"
-            size="md"
+            size="lg"
           />
 
           <template #content="{ close }">
-            <div class="p-2 w-[calc(100vw-2rem)] max-w-xs space-y-1">
+            <div class="p-2 w-[calc(100vw-2rem)] max-w-lg space-y-1">
               <NuxtLink
                 v-for="item in docItems"
                 :key="item.to"
@@ -172,7 +172,7 @@ const handleMouseLeave = () => {
               >
                 <UIcon :name="item.icon" class="w-5 h-5 text-neutral-500 group-hover:text-primary-500 shrink-0 mt-0.5" />
                 <div class="flex flex-col min-w-0">
-                  <span class="text-sm font-medium text-neutral-900 dark:text-neutral-100 group-hover:text-primary-500">
+                  <span class="text-base font-medium text-neutral-900 dark:text-neutral-100 group-hover:text-primary-500">
                     {{ item.label }}
                   </span>
                   <span class="text-xs text-neutral-500 dark:text-neutral-400 leading-snug">
@@ -300,7 +300,7 @@ const handleMouseLeave = () => {
       <template #body>
         <div class="p-4 space-y-4">
           <div class="pb-3 border-b border-neutral-200 dark:border-neutral-800">
-            <label class="block text-xs font-medium text-neutral-500 dark:text-neutral-400 mb-1.5">
+            <label class="block font-medium text-neutral-500 dark:text-neutral-400 mb-1.5">
               Tipe Dokumen
             </label>
             <USelect
@@ -310,6 +310,7 @@ const handleMouseLeave = () => {
               color="neutral"
               variant="outline"
               class="w-full"
+              size="xl"
             />
           </div>
 
