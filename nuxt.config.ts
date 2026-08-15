@@ -43,7 +43,7 @@ export default defineNuxtConfig({
   },
 
   studio: {
-    route: '/_studio',
+    //route: '/_studio',
     repository: {
       provider: 'github',
       owner: 'Wayangireng',

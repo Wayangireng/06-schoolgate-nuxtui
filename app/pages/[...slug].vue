@@ -131,7 +131,7 @@ const breadcrumbItems = computed(() => {
       <h1 class="text-2xl sm:text-4xl font-bold mb-2">
         {{ page.title }}
       </h1>
-      <p v-if="page.description" class="text-neutral-500 dark:text-neutral-400 text-base">
+      <p v-if="page.description" class="text-neutral-500 dark:text-neutral-400 text-lg">
         {{ page.description }}
       </p>
     </div>

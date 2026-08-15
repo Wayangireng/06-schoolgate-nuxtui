@@ -1,6 +1,4 @@
 ---
-title: ""
-description: ""
 navigation:
-  title: "Modul TIK"
+  title: Modul TIK
 ---

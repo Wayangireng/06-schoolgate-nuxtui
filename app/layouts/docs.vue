@@ -78,7 +78,7 @@ onUnmounted(() => {
         }"
       >
         <!-- FIX 2: Sesuaikan top-[65px] (presisi presisi header h-16 + 1px border) & h-[calc(100vh-5rem)] -->
-        <aside class="hidden lg:block sticky top-[65px] h-[calc(100vh-5rem)] overflow-y-auto pr-2 pt-6">
+        <aside class="hidden lg:block sticky top-[65px] h-[calc(100vh-5rem)] overflow-y-auto scrollbar-thin pr-2 pt-6">
           <DocsSidebar />
         </aside>
 

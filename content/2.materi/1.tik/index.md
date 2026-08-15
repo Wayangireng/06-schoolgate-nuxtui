@@ -1,17 +1,19 @@
 ---
-title: ""
+title: Teknologi Informatika dan Komputer
+description: Modul dan Materi Pembelajaran (Saat Ini Hanya Digunakan Internal)
 navigation:
-  title: "Materi TIK"
-description: "Modul dan Materi Pembelajaran (Saat Ini Hanya Digunakan Internal)"
+  title: TIK
+seo:
+  description: Modul dan Materi Pembelajaran (Saat Ini Hanya Digunakan Internal)
+  title: T
 ---
 
 **TIK** adalah singkatan dari **Teknologi Informasi dan Komunikasi**, dalam bahasa Inggris dikenal sebagai ***ICT (Information and Communication Technology)***.
 
 Untuk memahami makna dan maksudnya secara mendalam, TIK dapat dibedakan menjadi dua komponen utama yang saling berintegrasi:
 
-
 1. Pengertian TIK
-TIK secara umum adalah semua teknologi yang digunakan untuk mengolah, memproses, menyimpan, memindahkan, dan menyebarkan informasi dalam bentuk digital.
+   TIK secara umum adalah semua teknologi yang digunakan untuk mengolah, memproses, menyimpan, memindahkan, dan menyebarkan informasi dalam bentuk digital.
 
 TIK payung besar yang mencakup dua aspek utama:
 
@@ -26,7 +28,7 @@ Contoh: Jaringan internet,Wi-Fi, satelit, telepon pintar (smartphone), dan media
 Kesimpulan Pengertian: TIK bukan sekadar tentang komputer saja, melainkan gabungan antara sistem komputasi dengan media komunikasi yang memungkinkan manusia terhubung dan berbagi data secara terintegrasi.
 
 2. Maksud dan Tujuan Penerapan TIK
-Maksud utama diciptakan dan dikembangkannya TIK adalah untuk mempermudah, mempercepat, dan meningkatkan efisiensi aktivitas manusia dalam berbagai bidang kehidupan.
+   Maksud utama diciptakan dan dikembangkannya TIK adalah untuk mempermudah, mempercepat, dan meningkatkan efisiensi aktivitas manusia dalam berbagai bidang kehidupan.
 
 Berikut adalah beberapa aspek utama dari maksud penggunaan TIK:
 

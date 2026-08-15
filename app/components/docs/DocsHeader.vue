@@ -333,7 +333,7 @@ const handleMouseLeave = () => {
             />
           </div>
 
-          <div class="max-h-80 overflow-y-auto space-y-1 pr-1">
+          <div class="max-h-80 overflow-y-auto scrollbar-thin space-y-1 pr-1">
             <template v-if="filteredResults.length > 0">
               <button
                 v-for="doc in filteredResults"

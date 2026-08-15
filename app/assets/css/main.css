@@ -1,2 +1,44 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
+
+
+/* ========================================================================== */
+/* Elegant Scrollbar */
+/* ========================================================================== */
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(163 163 163 / .5) transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgb(163 163 163 / .35);
+  border: 2px solid transparent;
+  background-clip: content-box;
+  transition: background .2s ease;
+}
+
+.scrollbar-thin:hover::-webkit-scrollbar-thumb {
+  background: rgb(115 115 115 / .65);
+  background-clip: content-box;
+}
+
+.dark .scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgb(115 115 115 / .35);
+  background-clip: content-box;
+}
+
+.dark .scrollbar-thin:hover::-webkit-scrollbar-thumb {
+  background: rgb(163 163 163 / .55);
+  background-clip: content-box;
+}

@@ -43,18 +43,41 @@ const navigation = computed(() => {
 
 const openGroups = ref<Record<string, boolean>>({})
 
-// 5. Otomatis Expand Folder
-const autoExpand = (items: any[]) => {
-  if (!items) return
-  items.forEach((item) => {
-    openGroups.value[item.path] = true
-    if (item.children) autoExpand(item.children)
-  })
+// 5. Expand Folder Aktif
+const expandActivePath = (items: any[]): boolean => {
+  let found = false
+
+  for (const item of items) {
+    const isCurrent =
+      route.path === item.path ||
+      route.path.startsWith(item.path + '/')
+
+    let hasActiveChild = false
+
+    if (item.children?.length) {
+      hasActiveChild = expandActivePath(item.children)
+    }
+
+    openGroups.value[item.path] = isCurrent || hasActiveChild
+
+    if (isCurrent || hasActiveChild) {
+      found = true
+    }
+  }
+
+  return found
 }
 
-watch(navigation, (nav) => {
-  if (nav) autoExpand(nav)
-}, { immediate: true })
+watch(
+  [navigation, () => route.path],
+  ([nav]) => {
+    if (!nav) return
+
+    openGroups.value = {}
+    expandActivePath(nav)
+  },
+  { immediate: true }
+)
 
 const toggleGroup = (path: string) => {
   openGroups.value[path] = !openGroups.value[path]

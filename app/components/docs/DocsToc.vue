@@ -76,14 +76,22 @@ onUnmounted(() => { if (observer) observer.disconnect() })
 
 // Helper styling indentasi (H2 vs H3)
 const getDepthClass = (depth: number) => {
-  return depth === 3 
-    ? 'pl-6 text-muted' 
-    : 'pl-3 text-muted'
+  if (depth === 2) {
+    return 'pl-3 font-semibold text-highlighted'
+  }
+
+  return 'pl-6 text-muted'
+}
+// helper 
+const isParentActive = (link: any) => {
+  return (
+    link.children?.some((child: any) => child.id === activeId.value) ?? false
+  )
 }
 </script>
 
 <template>
-  <nav v-if="links && links.length > 0" aria-label="Table of contents" class="space-y-3 text-base select-none">
+  <nav v-if="links && links.length > 0" aria-label="Table of contents" class="space-y-3 text-base select-none max-h-[calc(100vh-7rem)] overflow-y-auto scrollbar-thin"">
     <div class="flex items-center gap-2 font-semibold text-dimmed">
       <UIcon name="i-lucide-align-left" class="w-5 h-5 text-primary-500" />
       <span>Dalam Halaman Ini</span>
@@ -93,12 +101,15 @@ const getDepthClass = (depth: number) => {
       <li v-for="link in links" :key="link.id" class="relative">
         <a
           :href="`#${link.id}`"
-          class="block hover:text-highlighted transition-all duration-150 py-1.5 leading-snug"
+          class="block hover:text-highlighted transition-all duration-150 py-1.5 text-sm leading-snug"
           :class="[
             getDepthClass(link.depth),
-            activeId === link.id
-              ? '!text-primary-600 dark:!text-primary-400 font-bold border-l-2 border-primary-500 -ml-[1px]'
-              : ''
+
+            activeId === link.id &&
+              'text-primary-600 dark:text-primary-400 border-l-2 border-primary-500 -ml-[1px]',
+
+            link.depth === 2 && isParentActive(link) &&
+              'text-primary-600 dark:text-primary-400 font-semibold'
           ]"
           @click.prevent="scrollToHeading(link.id)"
         >
